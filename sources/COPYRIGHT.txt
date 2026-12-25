@@ -1,0 +1,1 @@
+Copyright 2026 The NJ-Font Project Authors (https://github.com/NJ-Burrito/NJ-Font). Portions Copyright 2010-2020 Adobe (Source Sans 3), 2014 The Source Serif 4 Project Authors, 2022 The Noto Project Authors, 2019 Microsoft Corporation (Cascadia Code).

@@ -1,0 +1,17 @@
+bases/
+sources/bases/
+out*/
+t/
+t2/
+build/
+fonts/masters/
+__pycache__/
+*.log
+qa/
+/try.py
+/todo.py
+/t1.py
+shot.cjs
+/dark2.py
+/dark3.py
+/dark.py
