@@ -1,9 +1,10 @@
 """python sources/compare.py [fontdir]: shapes the words of the Universal Declaration of Human
 Rights (sources/words) with each family and with the fonts it is built from. The same number of
-glyphs must come out, and in Sans and Mono the same widths. Exit 1 when not."""
+glyphs must come out (a letter in one piece with its dots counts as its parts), and in Sans and Mono the same widths. Exit 1 when not."""
 import glob, os, sys
 import uharfbuzz as hb
 import njfont as n
+import onepiece
 from fontTools.ttLib import TTFont
 
 DIR = sys.argv[1] if len(sys.argv) > 1 else "fonts"
@@ -26,7 +27,7 @@ if __name__ == "__main__":
     faults = 0
     for fam, F in n.FAMILIES.items():
         for italic in (False, True):
-            name = f"{DIR}/variable/NJ{fam.replace(' ', '')}{'-Italic' if italic else ''}[wght].ttf"; ours, _ = font(name); same = total = wide = 0; shown = []
+            name = f"{DIR}/variable/NJ{fam.replace(' ', '')}{'-Italic' if italic else ''}[wght].ttf"; ours, _ = font(name); tt = TTFont(name); ids = tt.getReverseGlyphMap(); one = {ids[g]: len(p) for g, p in onepiece.parts(tt).items()}; same = total = wide = 0; shown = []
             lw, across, up = F["map"].get(400, (400, 400, 400))
             for lang, ws in words.items():
                 arabic = lang in ARABIC or lang == "ckb"
@@ -34,9 +35,10 @@ if __name__ == "__main__":
                 k = (F["ascale"] if arabic else F["lscale"]) * 1000 / upem
                 for w in ws:
                     a, aw = shape(ours, w, lang); b, bw = shape(base, w, lang); total += 1
-                    if len(a) == len(b) and a.count(0) == b.count(0): same += 1
-                    elif len(shown) < 6: shown.append(f"{lang}:{w} {len(a)}/{len(b)}")
-                    if fam in ("Sans", "Mono") and abs(aw - bw * k) > 2 + len(a) * 1.5: wide += 1; len(shown) < 6 and shown.append(f"{lang}:{w} width {aw}/{bw * k:.0f}")
+                    size = sum(one.get(i, 1) for i in a)
+                    if size == len(b) and a.count(0) == b.count(0): same += 1
+                    elif len(shown) < 6: shown.append(f"{lang}:{w} {size}/{len(b)}")
+                    if fam in ("Sans", "Mono") and abs(aw - bw * k) > 2 + size * 1.5: wide += 1; len(shown) < 6 and shown.append(f"{lang}:{w} width {aw}/{bw * k:.0f}")
             print(f"NJ {fam}{' Italic' if italic else ''}: {same} of {total} words shape as in the bases, {wide} of another width", *shown); faults += total - same + wide
         tags = lambda p: {r.FeatureTag for t in ("GSUB", "GPOS") if t in p for r in p[t].table.FeatureList.FeatureRecord}
         had = tags(TTFont(os.path.join(n.BASE, F["latin"]))) | tags(TTFont(os.path.join(n.BASE, F["arabic"]))); has = tags(TTFont(f"{DIR}/variable/NJ{fam.replace(' ', '')}[wght].ttf"))

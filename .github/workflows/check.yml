@@ -14,5 +14,6 @@ jobs:
       - run: python sources/check.py fonts
       - run: python sources/compare.py fonts
       - run: python sources/dark.py fonts
+      - run: python sources/pieces.py fonts
       - run: python sources/build.py built
       - run: python sources/check.py built

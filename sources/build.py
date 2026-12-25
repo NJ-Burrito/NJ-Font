@@ -2,9 +2,10 @@
 
 Two or three weights per family are set (lightest, Regular, heaviest); every weight between is on the
 straight line, so the steps look even and a static font is the variable one at that weight."""
-import os, sys, time
+import io, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
 import njfont as n
+import onepiece
 from fontTools import varLib
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
@@ -12,7 +13,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "fonts"
-VERSION = "1.000"
+VERSION = "1.100"
 
 
 def path(fam, w, it, kind="ttf"):
@@ -36,8 +37,14 @@ def drawn(job):
     if "STAT" in f: del f["STAT"]
     buildStatTable(f, [dict(tag="wght", name="Weight", ordering=0, values=[dict(value=w, name=n.NAMES[w], flags=2 if w == 400 else 0, **({"linkedValue": 700} if w == 400 else {})) for w in ws]),
                        dict(tag="ital", name="Italic", ordering=1, values=[dict(value=1, name="Italic") if it else dict(value=0, name="Roman", flags=2, linkedValue=1)])], macNames=False)
+    if n.FAMILIES[fam]["arabic"] != n.CC: f = pieced(f)
     f.save(var(fam, it) + ".ttf"); f.flavor = "woff2"; f.save(var(fam, it) + ".woff2")
     return fam, it, len(f.getGlyphOrder())
+
+
+def pieced(f):
+    """Read back whole, so that every table is in its final shape."""
+    b = io.BytesIO(); f.save(b); b.seek(0); f = TTFont(b); f.ensureDecompiled(); onepiece.whole(f); return f
 
 
 def cut(job):
