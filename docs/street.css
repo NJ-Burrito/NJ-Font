@@ -8,7 +8,7 @@
 h1,h2,h3,p{margin:0}h2{font:600 clamp(28px,4vw,46px)/1.2 Show,serif;text-wrap:balance}a{color:inherit}
 :focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:4px}
 /* The wall: courses of cut stone, each block offset from the one below. */
-.wall{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background-color:var(--stone);background-image:url("stone.svg");background-size:480px 240px}
+.wall{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background-color:var(--stone);background-image:url("stone.webp");background-size:480px 240px}
 .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#0000 35%,#171b2980 100%);pointer-events:none}
 nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding:16px clamp(16px,4vw,56px);background:var(--night);color:#fff;font-weight:500}
 nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}nav .name{font-weight:800;font-size:20px;margin-inline-end:auto}
@@ -30,7 +30,7 @@ input[type=range]{accent-color:var(--led);width:150px;vertical-align:middle;heig
 .led{font:600 23px Mono,monospace;fill:var(--led)}
 #shops{background:#23283a;color:#fff;padding:clamp(48px,8vw,96px) clamp(16px,4vw,56px)}#shops h2,#board h2,#counter h2{margin-bottom:clamp(24px,4vw,44px)}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,34px)}
-.shop{--w:500;display:flex;flex-direction:column;background:var(--stone) url("stone.svg") 0 0/480px 240px;border-radius:6px;overflow:hidden}
+.shop{--w:500;display:flex;flex-direction:column;background:var(--stone) url("stone.webp") 0 0/480px 240px;border-radius:6px;overflow:hidden}
 .shop>:first-child{flex:1}.step{background:#14172200;background:#141722;padding:18px 24px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}
 .step h3{font:700 22px/1.3 Sans}.step p{grid-row:2;color:#c9cedb}.step label{grid-row:1/3;grid-column:2;color:#c9cedb;display:grid;justify-items:center;font-size:15px}
 .bakery .sign{background:#7a1f1a;color:#ffe9c4;text-align:center;font-family:Show;font-weight:var(--w);padding:20px 16px 24px;line-height:1.35;border-bottom:8px solid #55130f;flex:0 0 auto}
@@ -58,3 +58,5 @@ input[type=range]{accent-color:var(--led);width:150px;vertical-align:middle;heig
 footer{background:var(--night);color:#fff;padding:40px 16px;display:grid;justify-items:center;gap:10px;--nj-sig-glow:var(--led)}nj-signature{width:300px;max-width:80vw}
 @media(max-width:900px){.row,.mural,#counter{grid-template-columns:minmax(0,1fr)}.mural{padding-bottom:48px}.receipt{margin-bottom:34px}.under label{display:block;margin:4px 0 0}main{padding-bottom:180px}.step{grid-template-columns:1fr}.step label{grid-row:auto;grid-column:auto;justify-items:start;margin-top:6px}.pane li{grid-template-columns:1fr auto}.pane li [dir]{grid-column:1/-1}nav{gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bus{animation:none;left:8vw}.cur{animation:none}}
+#shops,.mural,#board,#counter{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.bus{will-change:transform}
