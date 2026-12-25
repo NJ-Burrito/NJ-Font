@@ -96,16 +96,16 @@ All of them run on every push, on a family rebuilt from scratch.
 
 ## ⚖️ Licence
 
-[SIL Open Font License 1.1](OFL.txt). Use it in anything, change it, ship it inside your app. Do not sell the fonts on their own. The street pictures were made with ChatGPT's image tool; the text on them is live NJ-Font.
+[SIL Open Font License 1.1](OFL.txt). Use it in anything, change it, ship it inside your app. Do not sell the fonts on their own.
 
 ## 🧩 More free tools by NJ-Burrito
 
-- 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows
+- 🎩 [NJ-Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows
 - 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): writes the bug report from a test session
-- 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method for Claude Code
+- 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method in 63 skills
 - 📅 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): plans, writes and checks LinkedIn posts
 - 📄 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): Arabic and English requirements documents
-- 🎯 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Claude Code
+- 🎯 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Windows
 - 🚽 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): frees RAM, CPU and GPU
 - 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): puts desktop icons back
 - 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper
