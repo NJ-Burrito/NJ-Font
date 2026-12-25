@@ -1,28 +1,17 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/street.css"><style>
-body{--w:500;width:820px;height:460px;overflow:hidden;background:#8f9199}#cam{position:absolute;inset:0;width:4100px;background:var(--stone) url(/stone.webp) 0 0/480px 240px}
-.st{position:absolute;top:0;width:820px;height:366px;padding-top:22px;display:grid;place-items:center}.plate{width:600px;padding:14px 40px 22px;text-align:center;font-weight:700}
-.plate div{font-family:Sans;white-space:nowrap}.plate .ar{font-size:92px;line-height:1.65;margin-bottom:-14px}.plate .en{font-size:58px;line-height:1.2}
-.road{height:68px}.road::before{bottom:14px}.bus{animation:none;width:420px;bottom:12px;left:0}
-.bsign{width:660px;background:#7a1f1a;color:#ffe9c4;text-align:center;font-family:Show;font-weight:600;border-bottom:10px solid #55130f;padding:16px 0 26px;box-shadow:0 14px 18px -8px #171b2990}.bsign div:first-child{font-size:98px;line-height:1.5}.bsign div:last-child{font-size:62px;line-height:1.1}
-.sheet{--w:400;width:600px;height:318px;margin:0;font-size:25px;line-height:1.65;padding:12px 30px}.mast{font-size:58px;line-height:1.55;margin-bottom:8px}.term{width:640px;margin:0;font-size:22px}
-.tag{position:absolute;left:0;top:0;background:var(--night);color:#fff;font:700 19px/1 Sans;padding:11px 16px}
-</style>
-<div id="cam">
-<div class="st" style="left:0"><div class="plate"><span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span><div class="ar" dir="rtl"></div><div class="en"></div></div></div>
-<div class="st" style="left:820px"><div class="bsign"><div dir="rtl">مخبز الطيّة</div><div>Fold Bakery</div></div></div>
-<div class="st" style="left:1640px"><div class="sheet"><p class="mast" dir="rtl">جريدة الزاوية</p><p dir="rtl">كان الورق أوّل ما طواه الإنسان ليحفظ فكرته.</p><p>Paper was the first thing we folded to keep a thought, and then <em>to find it again</em>.</p></div></div>
-<div class="st" style="left:2460px"><div class="term"><p>$ phone --check</p><p>battery ....... 82%</p><p>screen ........ <b>cracked</b></p><p dir="rtl">الشاشة مكسورة، والبطارية سليمة</p><p>ready ......... 18:30</p></div></div>
-<div class="st" style="left:3280px"><div class="plate"><span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span><div class="ar" dir="rtl"></div><div class="en"></div></div></div>
-</div>
-<div class="road"><svg class="bus" viewBox="0 0 640 190"><path d="M18 26q4-16 22-16h540q26 0 34 26l14 60v62H18z" fill="#C8102E"/><path d="M18 112h610v14H18z" fill="#F4F1EA"/><g fill="#1D2A3A"><path d="M44 48h84v52H44zM138 48h84v52h-84zM232 48h84v52h-84zM326 48h84v52h-84z"/><path d="M520 46h62q12 0 16 12l12 42h-90z"/></g><path d="M424 44h82v114h-82z" fill="#1D2A3A" stroke="#F4F1EA" stroke-width="3"/><path d="M44 15h466v27H44z" fill="#14110C"/><g fill="#14110C"><circle cx="122" cy="158" r="27"/><circle cx="556" cy="158" r="27"/></g><g fill="#9AA3AD"><circle cx="122" cy="158" r="12"/><circle cx="556" cy="158" r="12"/></g><text x="277" y="36" text-anchor="middle" direction="rtl" class="led">٢٧ وسط البلد</text></svg></div>
-<div class="tag"></div>
+body{width:1280px;height:720px;overflow:hidden}#cam{position:absolute;inset:0 auto 0 0;display:flex;width:7680px}.st{width:1280px;height:720px;overflow:hidden;position:relative;flex:none}.st .view{--z:1!important;width:1280px;margin:0}.busart{animation:none}.cur{animation:none}.signed svg{width:100%;height:auto;display:block}
+.tag{position:absolute;left:0;bottom:0;background:#17110d;color:#fff6e4;font:700 30px/1 Sans;padding:17px 26px}.tag i{font-style:normal;font-weight:400;color:#e9d9bd;margin-left:14px}
+</style><div id="cam"></div><div class="tag"></div>
 <script>
-const names=["NJ Sans","NJ Serif Display","NJ Serif Text","NJ Mono","NJ Sans"],A=[["شارع النقطة","Dot Street"],["شارع الكتاب","Book Street"]],ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-// 0 to 7.6 s: each stop holds, then the street moves on; the plate is renamed while we look.
-window.at=t=>{const hold=[1.7,1.25,1.25,1.25],move=.55;let x=0,s=0,i=0;for(;i<4;i++){if(t<s+hold[i]){x=i;break}s+=hold[i];if(t<s+move){x=i+ease((t-s)/move);break}s+=move}if(i===4)x=4;
-cam.style.transform=`translateX(${-820*x}px)`;document.querySelector(".tag").textContent=names[Math.round(x)];
-// typing on the plate: the old name goes, the new one comes letter by letter
-let a=A[0],b=A[1],ar,en;if(t<.35){[ar,en]=a}else{const k=t-.35,cut=(s,n)=>[...s].slice(0,Math.max(0,n)).join("");const n=Math.floor(k*32);if(n<11){ar=cut(a[0],11-n);en=cut(a[1],10-n)}else{ar=cut(b[0],n-11);en=cut(b[1],n-11)}}
-document.querySelectorAll(".plate").forEach((p,j)=>{p.querySelector(".ar").textContent=(j?a[0]:ar)||"\u00a0";p.querySelector(".en").textContent=(j?a[1]:en)||"\u00a0"});
-document.querySelector(".bus").style.transform=`translateX(${-440+((t/7.65)*1280*1)}px)`};window.LEN=1.7+1.25*3+.55*4;
+const Q=[".street",".bakery",".paper",".stop",".bench",".street"],N=[["NJ Sans","write your own street"],["NJ Serif Display","for signs and titles"],["NJ Serif Text","for reading"],["NJ Sans","for signs and apps"],["NJ Mono","for code"],["NJ Sans","write your own street"]];
+const hold=[2.7,1.9,1.7,1.7,2.1],move=.5,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,A=[["شارع النقطة","Dot Street"],["شارع الياسمين","Jasmine Street"]];let st=[],term;
+fetch("/signature/nader-signature.svg").then(r=>r.text()).then(v=>{window.SIG=v.slice(v.indexOf("<svg"))}).then(()=>fetch("/index.html")).then(r=>r.text()).then(h=>{const d=new DOMParser().parseFromString(h,"text/html");for(const q of Q){const x=document.createElement("div");x.className="st "+(q==".street"?"street scene":q.slice(1)+" shop scene");x.append(document.importNode(d.querySelector(q+" .view"),true));x.querySelectorAll("img").forEach(i=>{i.loading="eager";i.src="/"+i.getAttribute("src")});cam.append(x);st.push(x)}
+ document.querySelectorAll(".signed").forEach(s=>s.remove());const s=document.createElement("img");st.forEach((x,i)=>{if(i%5==0){const g=document.createElement("div");g.className="signed";g.innerHTML=window.SIG||"";x.firstChild.append(g)}});term=[...st[4].querySelectorAll(".term p")].map(p=>[p,p.innerHTML,[...p.textContent]]);window.ready=1});
+window.LEN=hold.reduce((a,b)=>a+b)+move*5;
+window.at=t=>{if(!window.ready)return;let x=0,s=0,i=0;const start=[];for(;i<5;i++){start[i]=s;if(t<s+hold[i]){x=i;break}s+=hold[i];if(t<s+move){x=i+ease((t-s)/move);break}s+=move}if(i==5)x=5;cam.style.transform=`translateX(${-1280*x}px)`;const n=N[Math.round(x)];document.querySelector(".tag").innerHTML=`${n[0]}<i>${n[1]}</i>`;
+ const L=i=>t-(hold.slice(0,i).reduce((a,b)=>a+b,0)+move*i);
+ const [a,b]=A,cut=(s,n)=>[...s].slice(0,Math.max(0,n)).join("");let ar=a[0],en=a[1];if(t>.5){const n=Math.floor((t-.5)*28);if(n<11){ar=cut(a[0],11-n);en=cut(a[1],10-n)}else{ar=cut(b[0],n-12);en=cut(b[1],n-12)}}
+ st.forEach((x,i)=>{if(i%5==0){x.querySelector("#ar").textContent=(i?a[0]:ar)||"\u00a0";x.querySelector("#en").textContent=(i?a[1]:en)||"\u00a0";const l=[...(i?a[0]:ar)].length;x.querySelector("#ar").style.fontSize=(l>11?6.7:8.6)+"cqw"}});
+ const w=(i,lo,hi)=>{const k=Math.max(0,Math.min(1,(L(i)-.1)/1.1));st[i].style.setProperty("--w",Math.round(lo+(hi-lo)*ease(k)))};w(1,400,700);w(2,400,400);w(3,300,700);w(4,400,400);
+ if(term){let left=Math.floor(Math.max(0,L(4))*70);for(const [p,h,c] of term){if(left>=c.length)p.innerHTML=h;else p.textContent=c.slice(0,left).join("")||"\u00a0";left=Math.max(0,left-c.length)}}};
 </script>

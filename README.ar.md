@@ -1,9 +1,9 @@
-<p align="center"><a href="https://nj-burrito.github.io/NJ-Font/"><img src="docs/hero.gif" alt="لوحة شارع ولافتة مخبز وشاشة حافلة وشاشة أوامر، كلٌّ بعائلة من عائلات NJ-Font" width="820"></a></p>
+<p align="center"><a href="https://nj-burrito.github.io/NJ-Font/"><img src="docs/hero.webp" alt="جولة في شارع مصغّر: لوحة شارع ولافتة مخبز وجريدة وجدول حافلات وشاشة قديمة، كلٌّ بعائلة من عائلات NJ-Font" width="960"></a></p>
 
-<a href="https://nj-burrito.github.io/"><picture>
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
-  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a>
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="380">
+</picture></a></p>
 
 <div dir="rtl">
 
@@ -12,6 +12,11 @@
 أربع عائلات خطوط مجانية للعربية واللاتينية. الكتابتان بثقل بصري واحد، وكل نقطة ورقة صغيرة ثُنيت زاويتها.
 
 **[شاهدها في الشارع](https://nj-burrito.github.io/NJ-Font/)** · **[تنزيل](https://github.com/NJ-Burrito/NJ-Font/releases/latest)** · [English](README.md)
+
+<table>
+<tr><td width="50%"><img src="docs/readme/display.webp" alt="لافتة مخبز"></td><td width="50%"><img src="docs/readme/text.webp" alt="صفحة جريدة"></td></tr>
+<tr><td><img src="docs/readme/sans.webp" alt="جدول حافلات"></td><td><img src="docs/readme/mono.webp" alt="شاشة أوامر"></td></tr>
+</table>
 
 | العائلة | لأي شيء | الأوزان | الأنماط |
 |---|---|---|---|

@@ -1,30 +1,46 @@
-<p align="center"><a href="https://nj-burrito.github.io/NJ-Font/"><img src="docs/hero.gif" alt="A blue street plate, a bakery sign, a bus blind and a terminal, each set in one of the four NJ-Font families, in Arabic and English" width="820"></a></p>
+<p align="center"><a href="https://nj-burrito.github.io/NJ-Font/"><img src="docs/hero.webp" alt="A walk down a miniature street: an enamel street plate, a bakery sign, a newspaper, a bus timetable and an old monitor, each set in one of the NJ-Font families in Arabic and English" width="960"></a></p>
 
-<a href="https://nj-burrito.github.io/"><picture>
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
-  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a>
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="380">
+</picture></a></p>
 
-# NJ-Font
+<h1 align="center">NJ-Font</h1>
 
-Four free type families for Arabic and Latin. Both scripts are set to the same visual weight, and every dot is a small sheet with one corner turned.
+<p align="center"><b>Four free font families where Arabic and Latin stand side by side at the same weight.</b><br>
+<a href="https://nj-burrito.github.io/NJ-Font/">Walk the street</a> · <a href="https://github.com/NJ-Burrito/NJ-Font/releases/latest">Download</a> · <a href="README.ar.md">العربية</a></p>
 
-**[See it on the street](https://nj-burrito.github.io/NJ-Font/)** · **[Download](https://github.com/NJ-Burrito/NJ-Font/releases/latest)** · [العربية](README.ar.md)
+<p align="center">
+  <a href="https://nj-burrito.github.io/NJ-Font/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Font-F2A93B?labelColor=17110D" alt="website: nj-burrito.github.io/NJ-Font"></a>
+  <a href="https://github.com/NJ-Burrito/NJ-Font/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/NJ-Font?label=release&color=F2A93B&labelColor=17110D" alt="Latest release"></a>
+  <a href="https://github.com/NJ-Burrito/NJ-Font/actions/workflows/check.yml"><img src="https://github.com/NJ-Burrito/NJ-Font/actions/workflows/check.yml/badge.svg" alt="check"></a>
+  <a href="OFL.txt"><img src="https://img.shields.io/badge/licence-SIL%20OFL%201.1-F2A93B?labelColor=17110D" alt="licence: SIL OFL 1.1"></a>
+</p>
 
-| Family | For | Weights | Styles |
-|---|---|---|---|
-| **NJ Sans** | apps, signs, interfaces | ExtraLight to Black (200 to 900) | 16 |
-| **NJ Serif Text** | reading | Light to Bold (300 to 700) | 10 |
-| **NJ Serif Display** | titles | Regular to Bold (400 to 700) | 8 |
-| **NJ Mono** | code and tables | ExtraLight to Bold (200 to 700) | 12 |
+## 🏘️ Four families, four jobs
 
-All have italics and a variable font. Arabic, Persian, Urdu, Kurdish (Sorani), Latin with Vietnamese, Cyrillic and Greek.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/display.webp" alt="A bakery sign reading Fold Bakery in Arabic and English"><br><b>NJ Serif Display</b>: titles and signs<br>Regular to Bold · 4 weights + italics</td>
+    <td width="50%"><img src="docs/readme/text.webp" alt="A newspaper page in Arabic and English"><br><b>NJ Serif Text</b>: reading<br>Light to Bold · 5 weights + italics</td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/sans.webp" alt="A bus timetable in Arabic and English"><br><b>NJ Sans</b>: apps, signs, interfaces<br>ExtraLight to Black · 8 weights + italics</td>
+    <td><img src="docs/readme/mono.webp" alt="A terminal with Arabic and English lines on one grid"><br><b>NJ Mono</b>: code and tables<br>ExtraLight to Bold · 6 weights + italics</td>
+  </tr>
+</table>
 
-## Use it
+🌍 **Languages:** Arabic, Persian, Urdu, Kurdish (Sorani), Latin with Vietnamese, Cyrillic and Greek.<br>
+📐 **Every dot** is a small sheet with one corner turned, over ش, on i, under ؟.<br>
+🎚️ **Variable fonts** for all four, as TTF and WOFF2.
 
-**On a computer:** download the zip, open `ttf`, select the files, right-click, Install.
+## ⬇️ Install
 
-**On a website:**
+| Where | How |
+|---|---|
+| **Windows** | [Download the zip](https://github.com/NJ-Burrito/NJ-Font/releases/latest), open `ttf`, select the files, right-click, **Install** |
+| **macOS** | Open the files in `ttf` with Font Book |
+| **Website** | Copy the file you need from `variable` and use the CSS below |
 
 ```css
 @font-face {
@@ -34,34 +50,63 @@ All have italics and a variable font. Arabic, Persian, Urdu, Kurdish (Sorani), L
 }
 ```
 
-For text with full tashkeel use a line height of 1.6 or more: the marks reach above and below the ordinary line.
+> [!TIP]
+> For Arabic with full tashkeel, use a line height of 1.6 or more: the marks reach above and below the ordinary line.
 
-## What it is, and what it is not
+## 🧱 What it is built from
 
-NJ-Font is **built from** five open fonts. Their authors did the drawing:
+The letters were drawn by the authors of five open fonts. NJ-Font brings them together.
 
-| Part | Base |
-|---|---|
-| NJ Sans, Latin / Arabic | Source Sans 3 (Adobe) / Noto Sans Arabic |
-| NJ Serif, Latin / Arabic | Source Serif 4 / Noto Naskh Arabic |
-| NJ Mono | Cascadia Code (Microsoft) |
+| Family | Latin | Arabic |
+|---|---|---|
+| NJ Sans | Source Sans 3 (Adobe) | Noto Sans Arabic |
+| NJ Serif Text, Display | Source Serif 4 | Noto Naskh Arabic |
+| NJ Mono | Cascadia Code (Microsoft) | Cascadia Code (Microsoft) |
 
-What was added here: one scale, Arabic and Latin paired by weight (in the serifs by how dark a line of text looks, at one ratio through all weights), one shared dot, a Display Arabic with more pen contrast, slanted Arabic for the italics, even steps between weights, and one set of line metrics.
+**Added here:** one scale; Arabic and Latin paired by weight (in the serifs by how dark a line looks, at one ratio through all weights); one shared dot; a Display Arabic with more pen contrast; slanted Arabic for the italics; even steps between weights; one set of line metrics.
 
-Known limits: small capitals and the per-letter variants of the bases are left out. In the serifs the lightest and heaviest Arabic is carried on beyond what its base draws. Arabic italics are slanted, not drawn anew. Serif Text and Serif Display share one Arabic design. Quranic marks are complete in Sans and the serifs, not in Mono. The fonts have no manual hinting.
+<details>
+<summary><b>Known limits</b></summary>
 
-## Build it
+- Arabic italics are slanted, not drawn anew.
+- Serif Text and Serif Display share one Arabic design. Their lightest and heaviest Arabic is carried on beyond what its base draws.
+- Small capitals and the per-letter variants of the bases are left out.
+- Quranic marks are complete in Sans and the serifs, not in Mono.
+- There is no manual hinting.
+
+</details>
+
+## 🔬 Build and check
 
 ```bash
-uv run --with fonttools --with brotli python sources/fetch.py     # the bases, checked by SHA-256
+uv run --with fonttools --with brotli python sources/fetch.py      # the bases, checked by SHA-256
 uv run --with fonttools --with brotli python sources/build.py fonts
 uv run --with fonttools --with brotli --with uharfbuzz python sources/check.py fonts
 uv run --with fonttools --with brotli --with uharfbuzz python sources/compare.py fonts
 uv run --with fonttools --with uharfbuzz python sources/dark.py fonts
 ```
 
-`check.py` is the gate: coverage by language, joining and tashkeel through HarfBuzz, equal widths in Mono, licence and names. `compare.py` shapes 5,600 words of the Universal Declaration of Human Rights in nine languages and expects the same glyphs as in the bases. `dark.py` measures that Arabic and Latin in the serifs keep one ratio of darkness through all weights (it drifts by 0.01). All run on every push.
+| Check | What must hold |
+|---|---|
+| `check.py` | every letter of each language, joining, tashkeel, equal widths in Mono, licence and names |
+| `compare.py` | 5,600 words of the Universal Declaration of Human Rights in nine languages shape as in the bases |
+| `dark.py` | Arabic and Latin in the serifs keep one ratio of darkness through all weights |
 
-## Licence
+All of them run on every push, on a family rebuilt from scratch.
 
-[SIL Open Font License 1.1](OFL.txt). Use it in anything, change it, ship it inside your app. Do not sell the fonts on their own.
+## ⚖️ Licence
+
+[SIL Open Font License 1.1](OFL.txt). Use it in anything, change it, ship it inside your app. Do not sell the fonts on their own. The street pictures were made with ChatGPT's image tool; the text on them is live NJ-Font.
+
+## 🧩 More free tools by NJ-Burrito
+
+- 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows
+- 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): writes the bug report from a test session
+- 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method for Claude Code
+- 📅 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): plans, writes and checks LinkedIn posts
+- 📄 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): Arabic and English requirements documents
+- 🎯 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Claude Code
+- 🚽 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): frees RAM, CPU and GPU
+- 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): puts desktop icons back
+- 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper
+- 🎬 [Story-Wrap](https://nj-burrito.github.io/story-wrap/): Arabic animated story reels
