@@ -53,6 +53,8 @@
 
 حدود معروفة: العربية المائلة مُمالة لا مرسومة من جديد. عربية Serif Text وSerif Display تصميم واحد. لا توجد حروف استهلالية صغيرة (small capitals)، ولم تُضبط الخطوط يدويًا للشاشات القديمة. علامات القرآن كاملة في Sans وSerif، لا في Mono.
 
+في ملفات PDF: النص العربي المنسوخ تبقى كلماته كاملة، لأن الحرف ونقاطه شكل واحد. جُرّب ذلك على ملفات صنعها Chrome وقرأها قارئان. الحروف المشكولة ما زالت تتفكك عند النسخ.
+
 ## البناء
 
 </div>
@@ -63,6 +65,7 @@ uv run --with fonttools --with brotli python sources/build.py fonts
 uv run --with fonttools --with brotli --with uharfbuzz python sources/check.py fonts
 uv run --with fonttools --with brotli --with uharfbuzz python sources/compare.py fonts
 uv run --with fonttools --with uharfbuzz python sources/dark.py fonts
+uv run --with fonttools --with uharfbuzz python sources/pieces.py fonts
 ```
 
 <div dir="rtl">

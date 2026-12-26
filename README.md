@@ -104,7 +104,7 @@ All of them run on every push, on a family rebuilt from scratch.
 
 ## 🧩 More free tools by NJ-Burrito
 
-- 🎩 [NJ-Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows
+- 🎩 [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/): webcam effects for Windows
 - 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): writes the bug report from a test session
 - 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method in 63 skills
 - 📅 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): plans, writes and checks LinkedIn posts
