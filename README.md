@@ -106,7 +106,7 @@ All of them run on every push, on a family rebuilt from scratch.
 
 - 🎩 [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/): webcam effects for Windows
 - 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/): writes the bug report from a test session
-- 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method in 63 skills
+- 🧰 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method in 64 skills
 - 📅 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): plans, writes and checks LinkedIn posts
 - 📄 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): Arabic and English requirements documents
 - 🎯 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Windows
