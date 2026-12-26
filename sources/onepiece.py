@@ -15,6 +15,7 @@ from fontTools.ttLib.tables.TupleVariation import TupleVariation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = "\u0640"
+COMMON = "ابجدرسصطعفقكلمنهويىةئآأإؤپچژگڤیکہےںھٹڈڑەۆێڵڕتثحخذزشضظغ"
 
 
 def words():
@@ -47,6 +48,10 @@ def whole(f):
     letters = [c for c in letters if c.isalpha()]; shape = shaper(f)
     # Dots are the marks that letters bring along by themselves; vowels and hamzas typed alone are not.
     texts = [t for c in letters for t in (c, D + c, c + D, D + c + D)]; found = {}
+    # Some shapes come only beside certain letters: every pair, and every letter between any two of the shapes there are.
+    texts += [a + b for a in letters for b in letters] + [a + b + c for a in COMMON for b in COMMON for c in COMMON]
+    LAM, ALEF = [c for c in letters if ord(c) in (0x644, *range(0x6B5, 0x6B9), 0x76A)], [c for c in letters if ord(c) in (0x622, 0x623, 0x625, 0x627, *range(0x671, 0x676), 0x773, 0x774)]
+    texts += [a + b + c for a in ("", "ب") for b in LAM for c in ALEF]
     for t in texts + sorted(set(words())):
         if any("\u064b" <= c <= "\u0655" or c == "\u0670" for c in t): continue
         for g, m in groups(shape(t), marks):

@@ -76,7 +76,7 @@ The letters were drawn by the authors of five open fonts. NJ-Font brings them to
 
 </details>
 
-**In a PDF:** copied Arabic comes out as whole words. In the Arabic bases a dot is a mark of its own, and PDF readers take it for the end of a word; here a letter and its dots are one glyph. Letters that carry vowel marks still come apart there.
+**In a PDF:** copied Arabic comes out as whole words (tested with PDFs made by Chrome, read by two PDF readers). In the Arabic bases a dot is a mark of its own, and PDF readers take it for the end of a word; here a letter and its dots are one glyph. Letters that carry vowel marks still come apart there.
 
 ## 🔬 Build and check
 
@@ -93,7 +93,7 @@ uv run --with fonttools --with uharfbuzz python sources/pieces.py fonts
 |---|---|
 | `check.py` | every letter of each language, joining, tashkeel, equal widths in Mono, licence and names |
 | `compare.py` | 5,600 words of the Universal Declaration of Human Rights in nine languages shape as in the bases |
-| `pieces.py` | letters in one piece with their dots are drawn exactly as the loose ones, in 2,323 words at three weights |
+| `pieces.py` | letters in one piece with their dots are drawn exactly as the loose ones, in 2,323 real and 4,000 made-up words at three weights |
 | `dark.py` | Arabic and Latin in the serifs keep one ratio of darkness through all weights |
 
 All of them run on every push, on a family rebuilt from scratch.

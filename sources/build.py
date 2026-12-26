@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "fonts"
-VERSION = "1.100"
+VERSION = "1.101"
 
 
 def path(fam, w, it, kind="ttf"):
